@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japer Simiyu | Creative Lead</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    screens: { 'xs': '400px' },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                },
+            },
+        }
+
+        function applyTheme() {
+            const theme = localStorage.getItem('theme') || 'dark';
+            const doc = document.documentElement;
+            if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                doc.classList.add('dark');
+            } else {
+                doc.classList.remove('dark');
+            }
+            updateThemeUI(theme);
+        }
+
+        function updateThemeUI(theme) {
+            document.addEventListener('DOMContentLoaded', () => {
+                const icon = document.getElementById('theme-icon');
+                if(!icon) return;
+                icon.className = theme === 'dark' ? 'fa-solid fa-moon' : (theme === 'light' ? 'fa-solid fa-sun' : 'fa-solid fa-desktop');
+            });
+        }
+
+        function cycleTheme() {
+            const current = localStorage.getItem('theme') || 'dark';
+            const next = current === 'dark' ? 'light' : (current === 'light' ? 'system' : 'dark');
+            localStorage.setItem('theme', next);
+            applyTheme();
+        }
+
+        applyTheme();
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { transition: background-color 0.3s ease; overflow-x: hidden; }
+        .skill-pill { @apply px-3 py-1 md:px-4 md:py-1.5 rounded-full text-[10px] md:text-sm font-medium border transition-all hover:scale-105 cursor-default whitespace-nowrap; }
+        
+        .article-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1), opacity 0.4s ease;
+            opacity: 0;
+        }
+        
+        .article-content.open {
+            max-height: 2000px; 
+            transition: max-height 0.8s ease-in-out, opacity 0.6s ease;
+            opacity: 1;
+        }
+
+        /* Mobile Menu Animation */
+        #mobile-menu {
+            transform: translateY(-20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        #mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-stone-900 dark:bg-[#0a0a0a] dark:text-stone-100 min-h-screen flex flex-col">
+
+    <header class="max-w-5xl mx-auto w-full px-4 md:px-6 h-20 md:h-24 flex items-center justify-between sticky top-0 z-50 bg-white/80 dark:bg-[#0a0a0a]/80 backdrop-blur-md">
+        <div class="flex items-center gap-2 md:gap-3">
+            <div class="w-8 h-8 md:w-10 md:h-10 bg-orange-600 rounded-lg flex items-center justify-center text-white font-bold text-lg md:text-xl">JS</div>
+            <span class="text-lg md:text-xl font-bold tracking-tight hidden xs:block">Japer Simiyu</span>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-8">
+            <a href="#blog" class="text-sm font-medium opacity-70 hover:opacity-100 transition-opacity">Blog</a>
+            <a href="#" class="text-sm font-medium opacity-70 hover:opacity-100 transition-opacity">Resume</a>
+            <a href="#" class="text-sm font-medium opacity-70 hover:opacity-100 transition-opacity">About</a>
+            <button onclick="cycleTheme()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-white/10 transition-colors">
+                <i id="theme-icon" class="fa-solid fa-moon"></i>
+            </button>
+        </nav>
+
+        <div class="flex md:hidden items-center gap-2">
+            <button onclick="cycleTheme()" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-white/10 transition-colors">
+                <i id="theme-icon-mobile" class="fa-solid fa-moon text-sm"></i>
+            </button>
+            <button id="menu-toggle" class="w-9 h-9 flex items-center justify-center rounded-lg bg-stone-100 dark:bg-white/10">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="absolute top-20 left-4 right-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-white/10 rounded-2xl p-4 shadow-xl md:hidden z-50">
+            <div class="flex flex-col gap-4 text-center">
+                <a href="#blog" class="mobile-link py-2 font-medium border-b border-stone-100 dark:border-white/5">Blog</a>
+                <a href="#" class="mobile-link py-2 font-medium border-b border-stone-100 dark:border-white/5">Resume</a>
+                <a href="#" class="mobile-link py-2 font-medium border-b border-stone-100 dark:border-white/5">About</a>
+                <!-- <a href="#" class="mobile-link py-2 font-medium">Contact</a> -->
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 md:px-6 pt-8 md:pt-12 flex-grow">
+        <div class="flex flex-col items-center text-center md:text-left md:flex-row md:justify-center gap-8 md:gap-12 mb-16 md:mb-20">
+            <div class="relative shrink-0">
+                <div class="absolute -inset-1 bg-gradient-to-tr from-orange-600 to-amber-400 rounded-full opacity-75 blur-sm"></div>
+                <img src="IMGS/IMG20250212133710.jpg" alt="Japer Simiyu" 
+                     class="relative w-36 h-36 md:w-56 md:h-56 rounded-full object-cover border-4 border-white dark:border-[#0a0a0a] shadow-2xl">
+                <div class="absolute bottom-3 right-3 md:bottom-4 md:right-4 bg-green-500 w-4 h-4 md:w-5 md:h-5 rounded-full border-4 border-white dark:border-[#0a0a0a]"></div>
+            </div>
+
+            <div class="max-w-xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-500 text-[10px] md:text-xs font-bold mb-4 md:mb-6">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    Available for hire
+                </div>
+                <h1 class="text-3xl md:text-6xl font-extrabold mb-3 md:mb-4 tracking-tight">Japer Simiyu</h1>
+                <p class="text-lg md:text-xl text-orange-600 dark:text-orange-500 font-semibold mb-1">Web Developer & Fine Artist</p>
+                <p class="text-stone-500 dark:text-stone-400 mb-4 md:mb-6 text-sm font-medium text-center md:text-left">Nairobi, Kenya</p>
+                
+                <p class="text-base md:text-lg leading-relaxed text-stone-700 dark:text-stone-300 mb-6 md:mb-8">
+                    I’m a <span class="border-b-2 border-orange-500 text-stone-900 dark:text-white font-semibold">Creative Lead</span> dedicated to bridging the gap between modern technology and fine art.
+                </p>
+
+                <div class="flex justify-center md:justify-start gap-6">
+                    <a href="mailto:barasajaper@gmail.com" class="text-xl md:text-2xl opacity-70 hover:opacity-100 hover:text-orange-500 transition-all">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                    <a href="https://github.com/Japer-glitch?tab=repositories" target="_blank" class="text-xl md:text-2xl opacity-70 hover:opacity-100 transition-all">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/japer-barasa-655602303/" target="_blank" class="text-xl md:text-2xl opacity-70 hover:opacity-100 transition-all">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <a href="https://wa.me/254727346823" target="_blank" class="text-xl md:text-2xl opacity-70 hover:opacity-100 hover:text-green-500 transition-all">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 md:gap-3 justify-center mb-16 md:mb-24">
+            <span class="skill-pill bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-500/10 dark:text-blue-400 dark:border-blue-500/20">Web Development</span>
+            <span class="skill-pill bg-purple-50 text-purple-600 border-purple-200 dark:bg-purple-500/10 dark:text-purple-400 dark:border-purple-500/20">UI/UX Design</span>
+            <span class="skill-pill bg-orange-50 text-orange-600 border-orange-200 dark:bg-orange-500/10 dark:text-orange-400 dark:border-orange-500/20">Fine Art</span>
+            <span class="skill-pill bg-green-50 text-green-600 border-green-200 dark:bg-green-500/10 dark:text-green-400 dark:border-green-500/20">Graphic Design</span>
+            <span class="skill-pill bg-cyan-50 text-cyan-600 border-cyan-200 dark:bg-cyan-500/10 dark:text-cyan-400 dark:border-cyan-500/20">Tailwind CSS</span>
+        </div>
+
+        <hr class="border-stone-200 dark:border-white/5 mb-16 md:mb-24">
+
+        <section id="blog" class="mb-16 md:mb-24">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-8 md:mb-12">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold mb-1 md:mb-2 text-center md:text-left">Expertise & Insights</h2>
+                    <p class="text-sm md:text-base text-stone-500 dark:text-stone-400 text-center md:text-left">Thoughts on code, canvas, and the creative process.</p>
+                </div>
+                <a href="#" class="text-orange-500 font-semibold text-xs md:text-sm hover:underline self-center sm:self-auto">View all posts →</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                <article class="blog-card group p-4 border border-stone-200 dark:border-white/10 rounded-2xl md:rounded-3xl bg-white dark:bg-stone-900/40">
+                    <div class="overflow-hidden rounded-xl md:rounded-2xl mb-4 aspect-video">
+                        <img src="/IMGS/luxurywedding-neworleansweddingpainter-torregrossafineart3.jpg" alt="Fine Art" class="blog-image w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="flex gap-3 mb-3">
+                        <span class="text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-orange-500">Fine Art</span>
+                        <span class="text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-stone-400">5 min read</span>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2 group-hover:text-orange-500 transition-colors">The Digital Canvas</h3>
+                    <p class="text-stone-600 dark:text-stone-400 text-xs md:text-sm leading-relaxed mb-4">How traditional color theory influences my UI design choices.</p>
+
+                    <div class="article-content">
+                        <div class="pt-4 space-y-4 text-stone-600 dark:text-stone-400 text-xs md:text-sm border-t border-stone-100 dark:border-white/5">
+                            <p>Art isn't just about aesthetics; it's about communication. In traditional oil painting, we use Color Theory to guide the viewer's eye.</p>
+                        </div>
+                    </div>
+
+                    <button class="read-more-btn mt-4 flex items-center gap-2 text-xs md:text-sm font-semibold text-stone-900 dark:text-white hover:text-orange-500">
+                        <span class="btn-text">Read More</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </article>
+
+                <article class="blog-card group p-4 border border-stone-200 dark:border-white/10 rounded-2xl md:rounded-3xl bg-white dark:bg-stone-900/40">
+                    <div class="overflow-hidden rounded-xl md:rounded-2xl mb-4 aspect-video">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800" alt="Development" class="blog-image w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="flex gap-3 mb-3">
+                        <span class="text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-blue-500">Dev</span>
+                        <span class="text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-stone-400">8 min read</span>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2 group-hover:text-orange-500 transition-colors">Responsive Layouts</h3>
+                    <p class="text-stone-600 dark:text-stone-400 text-xs md:text-sm leading-relaxed mb-4">Mastering production-ready components with Tailwind CSS.</p>
+
+                    <div class="article-content">
+                        <div class="pt-4 space-y-4 text-stone-600 dark:text-stone-400 text-xs md:text-sm border-t border-stone-100 dark:border-white/5">
+                            <p>Responsive design ensures your brand looks consistent across all handheld and high-resolution cinema displays.</p>
+                        </div>
+                    </div>
+
+                    <button class="read-more-btn mt-4 flex items-center gap-2 text-xs md:text-sm font-semibold text-stone-900 dark:text-white hover:text-orange-500">
+                        <span class="btn-text">Read More</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-[#050505]">
+        <div class="max-w-5xl mx-auto px-6 py-8 md:py-12 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
+                    <div class="w-8 h-8 bg-orange-600 rounded flex items-center justify-center text-white font-bold text-sm">JS</div>
+                    <span class="font-bold tracking-tight">Japer Simiyu</span>
+                </div>
+                <p class="text-xs text-stone-500 dark:text-stone-400">&copy; 2026 Japer Simiyu. Nairobi.</p>
+            </div>
+            <div class="flex gap-6 text-stone-500">
+                <a href="#" class="hover:text-orange-500 transition-colors"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="hover:text-orange-500 transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="mailto:barasajaper@gmail.com" class="hover:text-orange-500 transition-colors"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Logic
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            menuToggle.innerHTML = mobileMenu.classList.contains('active') 
+                ? '<i class="fa-solid fa-xmark"></i>' 
+                : '<i class="fa-solid fa-bars"></i>';
+        });
+
+        // Close menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            });
+        });
+
+        // Read More Logic
+        document.querySelectorAll('.read-more-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const card = this.closest('.blog-card');
+                const content = card.querySelector('.article-content');
+                const btnText = this.querySelector('.btn-text');
+                const icon = this.querySelector('i');
+                content.classList.toggle('open');
+                if (content.classList.contains('open')) {
+                    btnText.textContent = "Show Less";
+                    icon.style.transform = "rotate(-90deg)";
+                } else {
+                    btnText.textContent = "Read More";
+                    icon.style.transform = "rotate(0deg)";
+                }
+            });
+        });
+
+        // Sync Mobile Theme Icon
+        const originalCycle = cycleTheme;
+        cycleTheme = function() {
+            originalCycle();
+            const theme = localStorage.getItem('theme') || 'dark';
+            const iconMobile = document.getElementById('theme-icon-mobile');
+            if(iconMobile) {
+                iconMobile.className = theme === 'dark' ? 'fa-solid fa-moon' : (theme === 'light' ? 'fa-solid fa-sun' : 'fa-solid fa-desktop');
+            }
+        };
+    </script>
+</body>
+</html>
