@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Japer Simiyu | Creative Lead</title>
 
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5062680712721200" crossorigin="anonymous"></script>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -67,7 +69,6 @@
             opacity: 1;
         }
 
-        /* Mobile Menu Animation */
         #mobile-menu {
             transform: translateY(-20px);
             opacity: 0;
@@ -78,6 +79,11 @@
             transform: translateY(0);
             opacity: 1;
             pointer-events: auto;
+        }
+
+        /* Prevents large empty gaps before ads load */
+        ins.adsbygoogle[data-ad-status="unfilled"] {
+            display: none !important;
         }
     </style>
 </head>
@@ -113,12 +119,22 @@
                 <a href="#blog" class="mobile-link py-2 font-medium border-b border-stone-100 dark:border-white/5">Blog</a>
                 <a href="#" class="mobile-link py-2 font-medium border-b border-stone-100 dark:border-white/5">Resume</a>
                 <a href="#" class="mobile-link py-2 font-medium border-b border-stone-100 dark:border-white/5">About</a>
-                <!-- <a href="#" class="mobile-link py-2 font-medium">Contact</a> -->
             </div>
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 md:px-6 pt-8 md:pt-12 flex-grow">
+    <main class="max-w-5xl mx-auto px-4 md:px-6 pt-4 flex-grow">
+        
+        <div class="text-center w-full mb-4">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-5062680712721200"
+                 data-ad-slot="YOUR_AD_SLOT_ID"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
         <div class="flex flex-col items-center text-center md:text-left md:flex-row md:justify-center gap-8 md:gap-12 mb-16 md:mb-20">
             <div class="relative shrink-0">
                 <div class="absolute -inset-1 bg-gradient-to-tr from-orange-600 to-amber-400 rounded-full opacity-75 blur-sm"></div>
@@ -247,7 +263,6 @@
     </footer>
 
     <script>
-        // Hamburger Menu Logic
         const menuToggle = document.getElementById('menu-toggle');
         const mobileMenu = document.getElementById('mobile-menu');
         const mobileLinks = document.querySelectorAll('.mobile-link');
@@ -259,7 +274,6 @@
                 : '<i class="fa-solid fa-bars"></i>';
         });
 
-        // Close menu when a link is clicked
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.remove('active');
@@ -267,7 +281,6 @@
             });
         });
 
-        // Read More Logic
         document.querySelectorAll('.read-more-btn').forEach(btn => {
             btn.addEventListener('click', function() {
                 const card = this.closest('.blog-card');
@@ -285,7 +298,6 @@
             });
         });
 
-        // Sync Mobile Theme Icon
         const originalCycle = cycleTheme;
         cycleTheme = function() {
             originalCycle();
